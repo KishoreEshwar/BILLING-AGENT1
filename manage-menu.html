@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Menu</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__brand">Manage Menu</div>
+      <nav class="topbar__nav">
+        <a class="navlink" href="menu.html">Menu & Billing</a>
+        <a class="navlink" href="manage-menu.html">Manage Menu</a>
+        <a class="navlink" href="reports.html">Monthly Report</a>
+      </nav>
+    </header>
+
+    <main class="container manage-layout">
+      <section class="card manage-form">
+        <h1 class="title">Menu CRUD</h1>
+        <div class="muted">Add / edit / delete items (with images).</div>
+
+        <form id="menuForm" class="form-grid" autocomplete="off">
+          <input type="hidden" id="editingId" value="" />
+
+          <label class="field">
+            <span>Name</span>
+            <input
+              id="nameInput"
+              type="text"
+              placeholder="e.g. idly"
+              required
+              maxlength="40"
+            />
+          </label>
+
+          <label class="field">
+            <span>Price</span>
+            <input
+              id="priceInput"
+              type="number"
+              placeholder="e.g. 40"
+              required
+              min="0"
+              step="0.01"
+            />
+          </label>
+
+          <label class="field field--full">
+            <span>Image</span>
+            <input id="imageInput" type="file" accept="image/*" />
+          </label>
+
+          <div class="field field--full">
+            <div class="row gap align-center">
+              <button type="submit" id="saveBtn" class="btn btn-primary">
+                Save
+              </button>
+              <button type="button" id="resetBtn" class="btn btn-ghost">
+                Reset
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="section-head" style="margin-bottom: 10px; padding-top: 4px">
+          <div>
+            <h2 class="subtitle" style="margin-bottom: 4px">
+              Payment settings
+            </h2>
+            <div class="muted">Used by the QR code on the billing page.</div>
+          </div>
+        </div>
+
+        <form id="settingsForm" class="form-grid" autocomplete="off">
+          <label class="field">
+            <span>Restaurant name</span>
+            <input
+              id="settingsRestaurantName"
+              type="text"
+              placeholder="Restaurant"
+              maxlength="60"
+            />
+          </label>
+          <label class="field">
+            <span>UPI ID</span>
+            <input
+              id="settingsUpiId"
+              type="text"
+              placeholder="name@upi"
+              maxlength="80"
+            />
+          </label>
+          <label class="field field--full">
+            <span>Currency</span>
+            <select
+              id="settingsCurrency"
+              style="
+                width: 100%;
+                padding: 10px 12px;
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                background: rgba(0, 0, 0, 0.12);
+                color: var(--text);
+              "
+            >
+              <option value="INR">INR</option>
+            </select>
+          </label>
+          <div class="field field--full">
+            <div class="row gap align-center">
+              <button type="submit" class="btn btn-primary">
+                Save settings
+              </button>
+              <button type="button" id="settingsResetBtn" class="btn btn-ghost">
+                Reset to defaults
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="form-grid">
+          <div class="field field--full">
+            <div class="muted">Preview</div>
+            <div class="img-preview" id="previewBox">
+              <div class="img-preview__empty">No image selected</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card manage-list">
+        <div class="section-head">
+          <div>
+            <h2 class="subtitle">Your menu items</h2>
+            <div class="muted">
+              Click an item to edit. Changes save to localStorage.
+            </div>
+          </div>
+          <div class="row gap">
+            <button
+              id="seedDefaultsBtn"
+              class="btn btn-secondary"
+              type="button"
+            >
+              Reset defaults
+            </button>
+          </div>
+        </div>
+        <div id="menuAdminGrid" class="menu-admin-grid"></div>
+      </section>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/manageMenu.js"></script>
+  </body>
+</html>

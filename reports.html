@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monthly Sales Report</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__brand">Monthly Sales Report</div>
+      <nav class="topbar__nav">
+        <a class="navlink" href="menu.html">Menu & Billing</a>
+        <a class="navlink" href="manage-menu.html">Manage Menu</a>
+        <a class="navlink" href="reports.html">Monthly Report</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h1 class="title">Monthly sales</h1>
+            <div class="muted">
+              Based on paid receipts saved on this device.
+            </div>
+          </div>
+        </div>
+
+        <div class="row gap wrap">
+          <button id="refreshReportBtn" class="btn btn-secondary" type="button">
+            Refresh
+          </button>
+          <button id="clearReportBtn" class="btn btn-ghost" type="button">
+            Clear saved receipts
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="table-wrap">
+          <table class="table" aria-label="Monthly sales table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Total orders</th>
+                <th>Total quantity</th>
+                <th>Total revenue</th>
+              </tr>
+            </thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+          <div id="reportEmpty" class="muted" style="display: none">
+            No paid receipts found.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/reports.js"></script>
+  </body>
+</html>
